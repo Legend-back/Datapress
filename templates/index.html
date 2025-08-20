@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Noticias App</title>
+    <style>
+        body { background: linear-gradient(to right, #6dd5fa, #ffffff); font-family: Arial; }
+        .news-item { background:#f1f1f1; margin:10px auto; width:60%; padding:10px; border-radius:10px; }
+        .user-info { position:fixed; bottom:10px; right:10px; background:#0099cc; color:white; padding:10px; border-radius:10px; }
+        a.button { background:#0099cc; color:white; padding:5px 10px; margin:5px; text-decoration:none; border-radius:5px; }
+        form.inline { display:inline; }
+    </style>
+</head>
+<body>
+
+<h1 style="text-align:center;">Noticias App</h1>
+
+{% if not session.get('username') %}
+    <div style="text-align:center;">
+        <a href="{{ url_for('login') }}" class="button">Iniciar Sesión</a>
+        <a href="{{ url_for('register') }}" class="button">Registrarse</a>
+    </div>
+{% else %}
+    <div style="text-align:center;">
+        <form method="get">
+            <input type="text" name="search" placeholder="Buscar">
+            <select name="categoria">
+                <option value="">Todas</option>
+                <option value="Politica">Política</option>
+                <option value="Nacional">Nacional</option>
+                <option value="Internacional">Internacional</option>
+            </select>
+            <button type="submit">Buscar</button>
+        </form>
+        {% if es_admin %}
+            <p style="color:green;">Modo Administrador - <a href="{{ url_for('agregar') }}" class="button">Agregar Noticia</a></p>
+        {% endif %}
+    </div>
+
+    {% for noticia in noticias %}
+    <div class="news-item">
+        <h3>{{ noticia.titulo }}</h3>
+        <p>Categoría: {{ noticia.categoria }}</p>
+        <a href="{{ url_for('noticia', noticia_id=noticia.id) }}" class="button">Ver</a>
+        {% if es_admin %}
+            <a href="{{ url_for('editar_noticia', noticia_id=noticia.id) }}" class="button">Editar</a>
+            <form method="post" action="{{ url_for('eliminar_noticia', noticia_id=noticia.id) }}" class="inline">
+                <button type="submit" class="button">Eliminar</button>
+            </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    <div class="user-info">
+        Usuario: {{ session.get('username') }}<br>
+        <a href="{{ url_for('logout') }}">Cerrar Sesión</a>
+    </div>
+{% endif %}
+
+</body>
+</html>

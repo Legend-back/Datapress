@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Noticia - Noticias App</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #e0eafc, #cfdef3);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 30px;
+        }
+        form {
+            background-color: #fff;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        input, textarea, select, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #0099cc;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #007ba7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Agregar Nueva Noticia</h1>
+    <form method="post">
+        <input type="text" name="titulo" placeholder="Título" required><br>
+        <textarea name="contenido" placeholder="Contenido" required></textarea><br>
+        <select name="categoria" required>
+            <option value="">Seleccionar Categoría</option>
+            <option value="Politica">Política</option>
+            <option value="Nacional">Nacional</option>
+            <option value="Internacional">Internacional</option>
+        </select><br>
+        <button type="submit">Agregar Noticia</button>
+    </form>
+
+    <p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro - Noticias App</title>
+    <style>
+        body {
+            background: linear-gradient(to right, #FBD3E9, #BB377D);
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+        }
+        form {
+            background-color: #fff;
+            display: inline-block;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #0099cc;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #007ba7;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Registrarse</h1>
+    <form method="post">
+        <input type="text" name="username" placeholder="Nuevo usuario" required><br>
+        <input type="password" name="password" placeholder="Contraseña" required><br>
+        <button type="submit">Crear Cuenta</button>
+    </form>
+
+    <p><a href="{{ url_for('login') }}">Ya tienes cuenta? Inicia Sesión</a></p>
+
+</body>
+</html>

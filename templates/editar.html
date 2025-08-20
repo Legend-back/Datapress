@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Noticia</title>
+    <style>
+        body { background: linear-gradient(to right, #e0eafc, #cfdef3); font-family: Arial; text-align: center; padding: 20px; }
+        form { background:#fff; display:inline-block; padding:20px; border-radius:10px; box-shadow:0 0 10px #ccc; }
+        input, textarea, select { width:90%; padding:8px; margin:5px; }
+        button { background:#0099cc; color:white; padding:10px; border:none; border-radius:5px; }
+    </style>
+</head>
+<body>
+<h1>Editar Noticia</h1>
+<form method="post">
+    <input type="text" name="titulo" value="{{ noticia.titulo }}" required><br>
+    <textarea name="contenido" required>{{ noticia.contenido }}</textarea><br>
+    <select name="categoria" required>
+        <option value="Politica" {% if noticia.categoria=='Politica' %}selected{% endif %}>Política</option>
+        <option value="Nacional" {% if noticia.categoria=='Nacional' %}selected{% endif %}>Nacional</option>
+        <option value="Internacional" {% if noticia.categoria=='Internacional' %}selected{% endif %}>Internacional</option>
+    </select><br>
+    <button type="submit">Guardar Cambios</button>
+</form>
+<p><a href="{{ url_for('index') }}">Volver al inicio</a></p>
+</body>
+</html>
